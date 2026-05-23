@@ -1,0 +1,139 @@
+/* ============================================================
+   STATS BAR — Floating glassmorphic stats overlay
+   ============================================================ */
+
+.statsbar {
+  position: relative;
+  z-index: 20;
+  margin: -60px 6vw 0;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 2.5rem 4rem;
+  box-shadow: var(--shadow-gold);
+}
+
+.statsbar__inner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+
+.statsbar__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 16px;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.statsbar__item:hover {
+  transform: scale(1.02);
+}
+
+.statsbar__item:hover .statsbar__num {
+  transform: scale(1.1);
+}
+
+/* Vertical dividers */
+.statsbar__item + .statsbar__item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 15%;
+  height: 70%;
+  width: 1px;
+  background: var(--border);
+}
+
+/* Gold gradient number */
+.statsbar__num {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: clamp(36px, 4vw, 52px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  background: linear-gradient(
+    135deg,
+    var(--gold) 0%,
+    var(--gold-light) 40%,
+    var(--gold) 80%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: statsbar-shimmer 3s ease-in-out infinite;
+  transition: transform 0.3s var(--ease-out);
+  margin-bottom: 8px;
+}
+
+@keyframes statsbar-shimmer {
+  0%   { background-position: 100% 50%; }
+  50%  { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+.statsbar__label {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 11px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .statsbar {
+    margin: -40px 4vw 0;
+    padding: 1.5rem 1.5rem;
+  }
+
+  .statsbar__inner {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 0;
+  }
+
+  /* Remove left divider on first column items */
+  .statsbar__item:nth-child(odd)::before {
+    display: none;
+  }
+
+  /* Add top border for second row */
+  .statsbar__item:nth-child(3),
+  .statsbar__item:nth-child(4) {
+    padding-top: 24px;
+  }
+
+  .statsbar__item:nth-child(3)::after,
+  .statsbar__item:nth-child(4)::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 80%;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .statsbar__num {
+    font-size: clamp(28px, 8vw, 40px);
+  }
+
+  .statsbar__label {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .statsbar {
+    margin: -30px 3vw 0;
+    padding: 1.2rem 1rem;
+  }
+}

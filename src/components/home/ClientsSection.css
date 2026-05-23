@@ -1,0 +1,172 @@
+/* ============================================================
+   Clients Section — Homepage
+   ============================================================ */
+
+.clients-section {
+  position: relative;
+  padding: 140px 6vw;
+  background: linear-gradient(to bottom, var(--black), var(--surface));
+  overflow: hidden;
+}
+
+/* ── Header ── */
+.clients-section__header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.clients-section__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.clients-section__eyebrow::before,
+.clients-section__eyebrow::after {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--border-gold);
+}
+
+.clients-section__heading {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: clamp(32px, 4vw, 48px);
+  color: var(--white);
+  line-height: 1.15;
+}
+
+/* ── Grid ── */
+.clients-section__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 960px;
+  margin: 0 auto 20px;
+}
+
+/* Centre the bottom 2 cards */
+.clients-section__bottom-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* ── Client Card ── */
+.client-home-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 36px 28px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: transform 0.4s var(--ease-out),
+              border-color 0.35s,
+              box-shadow 0.35s;
+}
+
+.client-home-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--border-gold);
+  box-shadow: var(--shadow-gold);
+}
+
+.client-home-card__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(201, 168, 76, 0.1);
+  border: 1px solid var(--border-gold);
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+
+.client-home-card__name {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+
+.client-home-card__badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding: 4px 14px;
+  border-radius: 100px;
+  background: rgba(201, 168, 76, 0.1);
+  border: 1px solid var(--border-gold);
+}
+
+/* ── Service Areas Strip ── */
+.clients-section__areas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 56px;
+}
+
+.clients-section__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 20px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--text);
+  transition: border-color 0.25s, background 0.25s, transform 0.25s;
+}
+
+.clients-section__pill:hover {
+  border-color: var(--border-gold);
+  background: rgba(201, 168, 76, 0.06);
+  transform: translateY(-2px);
+}
+
+.clients-section__pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .clients-section {
+    padding: 100px 5vw;
+  }
+
+  .clients-section__grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+  }
+
+  .clients-section__bottom-row {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+  }
+}

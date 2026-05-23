@@ -1,0 +1,73 @@
+.page-hero {
+  position: relative;
+  padding: 140px 6vw 60px;
+  background: #050810;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-hero__glow {
+  position: absolute;
+  top: -40%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 400px;
+  background: radial-gradient(circle at 50% 50%, rgba(201, 168, 76, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.page-hero__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-hero__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+  margin-bottom: 20px;
+}
+
+.page-hero__breadcrumb a {
+  color: var(--text);
+  transition: color 0.2s;
+}
+
+.page-hero__breadcrumb a:hover {
+  color: var(--gold);
+}
+
+.page-hero__sep {
+  color: var(--border-gold);
+}
+
+.page-hero__title {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: clamp(36px, 5vw, 56px);
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+
+.page-hero__sub {
+  font-family: var(--font-body);
+  font-size: 17px;
+  color: var(--text);
+  line-height: 1.6;
+  max-width: 560px;
+}
+
+.page-hero__line {
+  margin-top: 32px;
+  height: 2px;
+  width: 80px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  transform-origin: left center;
+  border-radius: 2px;
+}

@@ -1,0 +1,30 @@
+/* Khush Enterprises — Design Tokens */
+:root {
+  --black:        #050810;
+  --surface:      #0A0F1E;
+  --surface-2:    #0D1425;
+  --navy:         #1B3A6B;
+  --gold:         #C9A84C;
+  --gold-light:   #E8C96A;
+  --gold-glow:    rgba(201, 168, 76, 0.15);
+  --white:        #FFFFFF;
+  --text:         #A0AEC0;
+  --text-dim:     rgba(255, 255, 255, 0.35);
+  --border:       rgba(255, 255, 255, 0.06);
+  --border-gold:  rgba(201, 168, 76, 0.2);
+  --radius:       12px;
+  --radius-lg:    20px;
+  --shadow-gold:  0 0 60px rgba(201, 168, 76, 0.08);
+
+  /* Typography */
+  --font-head: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+
+  /* Layout */
+  --nav-h: 76px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}

@@ -1,0 +1,387 @@
+/* ============================================================
+   HERO — Full-viewport immersive hero
+   ============================================================ */
+
+/* ── Main wrapper ── */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--black);
+}
+
+/* ── Three.js canvas layer ── */
+.hero__canvas {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -2 !important;
+  pointer-events: none !important;
+}
+
+/* ── Gradient mesh overlay (pseudo-element layers) ── */
+.hero__gradient-mesh {
+  position: fixed !important;
+  inset: 0;
+  z-index: -1 !important;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero__gradient-mesh::before,
+.hero__gradient-mesh::after {
+  content: '';
+  position: absolute;
+  width: 80vw;
+  height: 80vh;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.35;
+  will-change: transform;
+}
+
+.hero__gradient-mesh::before {
+  top: -20%;
+  left: -15%;
+  background: radial-gradient(circle, rgba(107, 63, 160, 0.4), transparent 70%);
+  animation: hero-mesh-drift-1 12s ease-in-out alternate infinite;
+}
+
+.hero__gradient-mesh::after {
+  top: -10%;
+  right: -15%;
+  background: radial-gradient(circle, rgba(27, 58, 107, 0.5), transparent 70%);
+  animation: hero-mesh-drift-2 15s ease-in-out alternate infinite;
+}
+
+.hero__gradient-orb-1,
+.hero__gradient-orb-2 {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.hero__gradient-orb-1 {
+  width: 40vw;
+  height: 40vh;
+  top: 40%;
+  left: 35%;
+  background: radial-gradient(circle, rgba(201, 168, 76, 0.06), transparent 70%);
+  animation: hero-mesh-drift-3 10s ease-in-out alternate infinite;
+}
+
+.hero__gradient-orb-2 {
+  width: 60vw;
+  height: 60vh;
+  bottom: -20%;
+  right: -10%;
+  background: radial-gradient(circle, rgba(107, 63, 160, 0.3), transparent 70%);
+  animation: hero-mesh-drift-4 13s ease-in-out alternate infinite;
+}
+
+@keyframes hero-mesh-drift-1 {
+  0%   { transform: translate(0, 0); }
+  100% { transform: translate(40px, 30px); }
+}
+@keyframes hero-mesh-drift-2 {
+  0%   { transform: translate(0, 0); }
+  100% { transform: translate(-40px, 25px); }
+}
+@keyframes hero-mesh-drift-3 {
+  0%   { transform: translate(0, 0); }
+  100% { transform: translate(30px, -40px); }
+}
+@keyframes hero-mesh-drift-4 {
+  0%   { transform: translate(0, 0); }
+  100% { transform: translate(-35px, 30px); }
+}
+
+/* ── Content overlay ── */
+.hero__content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+/* ── Eyebrow pill ── */
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  border: 1px solid var(--border-gold);
+  background: rgba(201, 168, 76, 0.06);
+  border-radius: 99px;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: none;
+}
+
+.hero__eyebrow.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+}
+
+/* ── H1 heading ── */
+.hero__title {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: clamp(52px, 9vw, 130px);
+  line-height: 0.88;
+  letter-spacing: -3px;
+  color: var(--white);
+  margin-bottom: 28px;
+}
+
+.hero__title-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.hero__title-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(120%);
+  transition: none;
+  will-change: transform, opacity;
+}
+
+.hero__title-char.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+}
+
+.hero__title-char--ghost {
+  color: rgba(255, 255, 255, 0.12);
+}
+
+.hero__title-char--white {
+  color: var(--white);
+}
+
+.hero__title-char--space {
+  width: 0.3em;
+}
+
+/* Gold gradient shimmer for "TRUST." */
+.hero__title-char--gold {
+  background: linear-gradient(
+    135deg,
+    var(--gold) 0%,
+    var(--gold-light) 40%,
+    var(--gold) 80%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gold-shimmer 3s ease-in-out infinite;
+}
+
+@keyframes gold-shimmer {
+  0%   { background-position: 100% 50%; }
+  50%  { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* ── Subtext ── */
+.hero__sub {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(15px, 1.5vw, 18px);
+  color: var(--text);
+  max-width: 520px;
+  line-height: 1.6;
+  margin-bottom: 36px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: none;
+}
+
+.hero__sub.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+}
+
+/* ── CTA row ── */
+.hero__cta-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.hero__cta {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: none;
+}
+
+.hero__cta.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+}
+
+.hero__cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 15px 36px;
+  border-radius: var(--radius);
+  background: var(--gold);
+  color: var(--black);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-out), background 0.25s var(--ease-out);
+}
+
+.hero__cta-primary:hover {
+  background: var(--gold-light);
+  transform: scale(1.03);
+}
+
+.hero__cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 15px 36px;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+}
+
+.hero__cta-secondary:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: scale(1.03);
+}
+
+/* ── Scroll indicator ── */
+.hero__scroll {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out);
+}
+
+.hero__scroll.is-visible {
+  animation: scroll-pulse 3s ease-in-out infinite;
+}
+
+.hero__scroll.is-hidden {
+  opacity: 0 !important;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease-out);
+}
+
+@keyframes scroll-pulse {
+  0%   { opacity: 0.2; }
+  50%  { opacity: 0.8; }
+  100% { opacity: 0.2; }
+}
+
+.hero__scroll-text {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.25);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.hero__scroll-line {
+  width: 1px;
+  height: 40px;
+  background: var(--gold);
+  opacity: 0.5;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .hero__title {
+    font-size: clamp(36px, 12vw, 64px);
+    letter-spacing: -1.5px;
+  }
+
+  .hero__eyebrow {
+    font-size: 9px;
+    padding: 6px 14px;
+    letter-spacing: 0.1em;
+  }
+
+  .hero__sub {
+    font-size: 14px;
+    max-width: 360px;
+  }
+
+  .hero__cta-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hero__cta-primary,
+  .hero__cta-secondary {
+    width: 100%;
+    max-width: 280px;
+    justify-content: center;
+  }
+
+  .hero__scroll {
+    bottom: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__title {
+    font-size: clamp(32px, 11vw, 48px);
+    letter-spacing: -1px;
+  }
+
+  .hero__eyebrow {
+    font-size: 8px;
+    padding: 5px 12px;
+  }
+}

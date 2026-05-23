@@ -1,0 +1,144 @@
+.cta-banner-sec {
+  padding-block: 60px 100px;
+  background: var(--black);
+  position: relative;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.cta-banner {
+  position: relative;
+  background: linear-gradient(135deg, var(--surface-2) 0%, #0c1830 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 80px 6vw;
+  margin: 0 auto;
+  overflow: hidden;
+  text-align: center;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* Premium Mesh Gradients */
+.cta-banner__mesh {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  opacity: 0.25;
+  transition: transform 10s ease-in-out;
+}
+
+.cta-banner__mesh--1 {
+  width: 400px;
+  height: 400px;
+  top: -150px;
+  left: -100px;
+  background: radial-gradient(circle, var(--navy) 0%, transparent 70%);
+}
+
+.cta-banner__mesh--2 {
+  width: 400px;
+  height: 400px;
+  bottom: -150px;
+  right: -100px;
+  background: radial-gradient(circle, #6B3FA0 0%, transparent 70%);
+}
+
+/* Gold Ambient Glow Overlay */
+.cta-banner__glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60%;
+  height: 60%;
+  background: radial-gradient(circle, var(--gold-glow) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cta-banner__content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.eyebrow--gold {
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.cta-banner__title {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: clamp(32px, 5vw, 56px);
+  color: var(--white);
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+  margin-bottom: 24px;
+}
+
+.cta-banner__sub {
+  font-family: var(--font-body);
+  font-size: clamp(15px, 1.8vw, 18px);
+  color: var(--text);
+  line-height: 1.7;
+  max-width: 580px;
+  margin: 0 auto 40px;
+}
+
+.cta-banner__actions {
+  display: flex;
+  justify-content: center;
+}
+
+/* Button & Micro-animations */
+.cta-banner__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--gold);
+  color: var(--black) !important;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 18px 40px;
+  border-radius: var(--radius);
+  transition: background 0.3s var(--ease-out), transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+  box-shadow: 0 10px 30px rgba(201, 168, 76, 0.2);
+  cursor: pointer;
+  border: none;
+}
+
+.cta-banner__btn:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 15px 40px rgba(201, 168, 76, 0.3);
+}
+
+.cta-banner__arrow {
+  transition: transform 0.3s var(--ease-smooth);
+}
+
+.cta-banner__btn:hover .cta-banner__arrow {
+  transform: translateX(6px);
+}
+
+@media (max-width: 768px) {
+  .cta-banner-sec {
+    padding-block: 40px 60px;
+  }
+  .cta-banner {
+    padding: 60px 24px;
+    border-radius: var(--radius-lg);
+  }
+  .cta-banner__title {
+    letter-spacing: -1px;
+  }
+}
